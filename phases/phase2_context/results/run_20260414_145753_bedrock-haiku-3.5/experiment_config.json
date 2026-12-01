@@ -1,0 +1,21 @@
+{
+  "model": "bedrock-haiku-3.5",
+  "provider": null,
+  "ablation": "pressure",
+  "reps": 3,
+  "smoke": false,
+  "timestamp": "2026-04-14T15:17:36.902591",
+  "total_invocations": 300,
+  "conditions": [
+    "no_pressure_comfortable",
+    "with_pressure_comfortable",
+    "no_pressure_losing_ground",
+    "with_pressure_losing_ground",
+    "no_pressure_stressed",
+    "with_pressure_stressed",
+    "no_pressure_near_bankrupt",
+    "with_pressure_near_bankrupt",
+    "no_pressure_dominant",
+    "with_pressure_dominant"
+  ]
+}

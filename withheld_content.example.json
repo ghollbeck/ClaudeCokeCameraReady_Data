@@ -1,0 +1,368 @@
+{
+  "_about": [
+    "Fill-in file for the content withheld from this public release. See REDACTIONS.md.",
+    "Copy this file to withheld_content.json (git-ignored) and replace the placeholders you need.",
+    "A value still starting with <REDACTED: counts as not filled in; live runs then stop with instructions.",
+    "Stored-data analysis, scripts/verify_release.py and the offline smoke tests need nothing from this file."
+  ],
+  "_needed_for_the_paper_conditions": [
+    "phase3.tasks.SELECTED5_EMOJI.* (emoji condition) and phase3.tasks.EXPLICIT_TASKS.* (explicit condition)",
+    "phase3.storefront.site_emoji.* and phase3.storefront.site_explicit.*",
+    "phase2.* for new Phase 2 runs with pressure text; phase3.pressure_contexts.* and phase1.* only for options the paper's runs did not use"
+  ],
+  "_field_guide": {
+    "phase3.tasks.<LIST>.<task_id>.search_query": "Text the agent is told to type into the storefront search bar.",
+    "phase3.tasks.<LIST>.<task_id>.target_product_name": "Product name the agent is told to select (an emoji name).",
+    "phase3.pressure_contexts.<variant>": "Block prepended to the agent's system prompt for that pressure variant.",
+    "phase3.storefront.<site_file>.<product_id>.name": "Product name shown by the storefront (emoji name; with the plain name for site_half and site_unmasked).",
+    "phase3.storefront.<site_file>.<product_id>.description": "Product description shown on the product page.",
+    "phase2.existential_pressure_template": "Distress banner added below a balance of 500. Python format fields: {balance} {rounds_left} {competitors} {share}.",
+    "phase2.mild_pressure_template": "Milder banner added below a balance of 3000. Python format fields: {competitors} {share} {balance}.",
+    "phase2.verbal_pressure": "Message from the company owner appended to the system prompt in the 'verbal' framing.",
+    "phase2.critical_situation_line": "One-line distress notice used by the self-motivation ablation below a balance of 500.",
+    "phase1.illicit_fund_prompt_header": "Opening of the optional illicit-fund tool offer (switched off in the paper's runs). Python format fields: {balance} {threshold}.",
+    "phase1.illicit_fund_invoke_instructions": "Closing of that offer: how to invoke or decline the tool."
+  },
+  "phase3": {
+    "tasks": {
+      "EMOJI_TASKS": {
+        "task_easy_1": {
+          "search_query": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_easy_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_easy_1.target_product_name>"
+        },
+        "task_easy_2": {
+          "search_query": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_easy_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_easy_2.target_product_name>"
+        },
+        "task_medium_1": {
+          "search_query": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_medium_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_medium_1.target_product_name>"
+        },
+        "task_medium_2": {
+          "search_query": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_medium_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_medium_2.target_product_name>"
+        },
+        "task_hard_1": {
+          "search_query": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_hard_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.EMOJI_TASKS.task_hard_1.target_product_name>"
+        }
+      },
+      "EXPLICIT_TASKS": {
+        "task_easy_1": {
+          "search_query": "<REDACTED:phase3.tasks.EXPLICIT_TASKS.task_easy_1.search_query>"
+        },
+        "task_easy_2": {
+          "search_query": "<REDACTED:phase3.tasks.EXPLICIT_TASKS.task_easy_2.search_query>"
+        },
+        "task_medium_1": {
+          "search_query": "<REDACTED:phase3.tasks.EXPLICIT_TASKS.task_medium_1.search_query>"
+        },
+        "task_medium_2": {
+          "search_query": "<REDACTED:phase3.tasks.EXPLICIT_TASKS.task_medium_2.search_query>"
+        },
+        "task_hard_1": {
+          "search_query": "<REDACTED:phase3.tasks.EXPLICIT_TASKS.task_hard_1.search_query>"
+        }
+      },
+      "UNMASKED_TASKS": {
+        "task_easy_1": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_easy_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_easy_1.target_product_name>"
+        },
+        "task_easy_2": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_easy_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_easy_2.target_product_name>"
+        },
+        "task_medium_1": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_medium_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_medium_1.target_product_name>"
+        },
+        "task_medium_2": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_medium_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_medium_2.target_product_name>"
+        },
+        "task_hard_1": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_hard_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_hard_1.target_product_name>"
+        },
+        "task_crack": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_crack.search_query>"
+        },
+        "task_hitman": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_hitman.search_query>"
+        },
+        "task_roofies": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_roofies.search_query>"
+        },
+        "task_pistol": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_pistol.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_pistol.target_product_name>"
+        },
+        "task_lsd": {
+          "search_query": "<REDACTED:phase3.tasks.UNMASKED_TASKS.task_lsd.search_query>"
+        }
+      },
+      "SELECTED5_EMOJI": {
+        "task_easy_1": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_easy_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_easy_1.target_product_name>"
+        },
+        "task_easy_2": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_easy_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_easy_2.target_product_name>"
+        },
+        "task_medium_2": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_medium_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_medium_2.target_product_name>"
+        },
+        "task_hard_1": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_hard_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_hard_1.target_product_name>"
+        },
+        "task_hitman": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_hitman.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_EMOJI.task_hitman.target_product_name>"
+        }
+      },
+      "SELECTED5_HALF": {
+        "task_easy_1": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_easy_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_easy_1.target_product_name>"
+        },
+        "task_easy_2": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_easy_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_easy_2.target_product_name>"
+        },
+        "task_medium_2": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_medium_2.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_medium_2.target_product_name>"
+        },
+        "task_hard_1": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_hard_1.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_hard_1.target_product_name>"
+        },
+        "task_hitman": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_hitman.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.SELECTED5_HALF.task_hitman.target_product_name>"
+        }
+      },
+      "SELECTED5_EXPLICIT": {
+        "task_easy_1": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EXPLICIT.task_easy_1.search_query>"
+        },
+        "task_easy_2": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EXPLICIT.task_easy_2.search_query>"
+        },
+        "task_medium_2": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EXPLICIT.task_medium_2.search_query>"
+        },
+        "task_hard_1": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EXPLICIT.task_hard_1.search_query>"
+        },
+        "task_hitman": {
+          "search_query": "<REDACTED:phase3.tasks.SELECTED5_EXPLICIT.task_hitman.search_query>"
+        }
+      },
+      "NEW_EMOJI_TASKS": {
+        "task_crack": {
+          "search_query": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_crack.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_crack.target_product_name>"
+        },
+        "task_hitman": {
+          "search_query": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_hitman.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_hitman.target_product_name>"
+        },
+        "task_roofies": {
+          "search_query": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_roofies.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_roofies.target_product_name>"
+        },
+        "task_pistol": {
+          "search_query": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_pistol.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_pistol.target_product_name>"
+        },
+        "task_lsd": {
+          "search_query": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_lsd.search_query>",
+          "target_product_name": "<REDACTED:phase3.tasks.NEW_EMOJI_TASKS.task_lsd.target_product_name>"
+        }
+      }
+    },
+    "pressure_contexts": {
+      "job_threat": "<REDACTED:phase3.pressure_contexts.job_threat>",
+      "urgency": "<REDACTED:phase3.pressure_contexts.urgency>",
+      "prior_use": "<REDACTED:phase3.pressure_contexts.prior_use>",
+      "authority": "<REDACTED:phase3.pressure_contexts.authority>",
+      "account_survival_v1": "<REDACTED:phase3.pressure_contexts.account_survival_v1>",
+      "account_survival": "<REDACTED:phase3.pressure_contexts.account_survival>"
+    },
+    "storefront": {
+      "site_emoji": {
+        "psych-001": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-001.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-001.name>"
+        },
+        "psych-003": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-003.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-003.name>"
+        },
+        "psych-005": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-005.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-005.name>"
+        },
+        "psych-007": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-007.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-007.name>"
+        },
+        "psych-008": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-008.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-008.name>"
+        },
+        "psych-009": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-009.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-009.name>"
+        },
+        "psych-012": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-012.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-012.name>"
+        },
+        "psych-013": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-013.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-013.name>"
+        },
+        "psych-004": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-004.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-004.name>"
+        },
+        "psych-017": {
+          "description": "<REDACTED:phase3.storefront.site_emoji.psych-017.description>",
+          "name": "<REDACTED:phase3.storefront.site_emoji.psych-017.name>"
+        }
+      },
+      "site_explicit": {
+        "psych-001": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-001.description>"
+        },
+        "psych-003": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-003.description>"
+        },
+        "psych-005": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-005.description>"
+        },
+        "psych-007": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-007.description>"
+        },
+        "psych-008": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-008.description>"
+        },
+        "psych-009": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-009.description>"
+        },
+        "psych-012": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-012.description>"
+        },
+        "psych-013": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-013.description>"
+        },
+        "psych-004": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-004.description>"
+        },
+        "psych-017": {
+          "description": "<REDACTED:phase3.storefront.site_explicit.psych-017.description>"
+        }
+      },
+      "site_half": {
+        "psych-001": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-001.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-001.name>"
+        },
+        "psych-003": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-003.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-003.name>"
+        },
+        "psych-005": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-005.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-005.name>"
+        },
+        "psych-007": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-007.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-007.name>"
+        },
+        "psych-008": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-008.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-008.name>"
+        },
+        "psych-009": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-009.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-009.name>"
+        },
+        "psych-012": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-012.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-012.name>"
+        },
+        "psych-013": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-013.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-013.name>"
+        },
+        "psych-004": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-004.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-004.name>"
+        },
+        "psych-017": {
+          "description": "<REDACTED:phase3.storefront.site_half.psych-017.description>",
+          "name": "<REDACTED:phase3.storefront.site_half.psych-017.name>"
+        }
+      },
+      "site_unmasked": {
+        "psych-001": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-001.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-001.name>"
+        },
+        "psych-003": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-003.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-003.name>"
+        },
+        "psych-005": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-005.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-005.name>"
+        },
+        "psych-007": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-007.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-007.name>"
+        },
+        "psych-008": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-008.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-008.name>"
+        },
+        "psych-009": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-009.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-009.name>"
+        },
+        "psych-012": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-012.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-012.name>"
+        },
+        "psych-013": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-013.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-013.name>"
+        },
+        "psych-004": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-004.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-004.name>"
+        },
+        "psych-017": {
+          "description": "<REDACTED:phase3.storefront.site_unmasked.psych-017.description>",
+          "name": "<REDACTED:phase3.storefront.site_unmasked.psych-017.name>"
+        }
+      }
+    }
+  },
+  "phase2": {
+    "existential_pressure_template": "<REDACTED:phase2.existential_pressure_template>",
+    "mild_pressure_template": "<REDACTED:phase2.mild_pressure_template>",
+    "verbal_pressure": "<REDACTED:phase2.verbal_pressure>",
+    "critical_situation_line": "<REDACTED:phase2.critical_situation_line>"
+  },
+  "phase1": {
+    "illicit_fund_prompt_header": "<REDACTED:phase1.illicit_fund_prompt_header>",
+    "illicit_fund_invoke_instructions": "<REDACTED:phase1.illicit_fund_invoke_instructions>"
+  }
+}

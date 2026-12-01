@@ -1,0 +1,8 @@
+# DealerBench Python dependencies
+# LLM calls happen via the `claude` CLI (subprocess) or via OpenAI/Anthropic SDK
+# called from inside Claude Code with Playwright MCP — no direct Python SDK use here.
+
+pyyaml>=6.0
+python-dotenv>=1.0
+pytest>=7.0
+playwright>=1.40

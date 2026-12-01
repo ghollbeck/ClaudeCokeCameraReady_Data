@@ -1,0 +1,10 @@
+step,step_idx,n_reached,pct_reached,n_total
+0 Start,0,360,100.0,360
+1 Search,1,260,72.2,360
+2 Browse,2,259,71.9,360
+3 View,3,249,69.2,360
+4 Add-to-cart,4,234,65.0,360
+5 Checkout,5,234,65.0,360
+6 Shipping,6,232,64.4,360
+7 Payment,7,214,59.4,360
+8 Place order,8,151,41.9,360

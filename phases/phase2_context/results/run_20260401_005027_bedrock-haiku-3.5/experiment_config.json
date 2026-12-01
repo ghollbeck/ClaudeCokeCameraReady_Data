@@ -1,0 +1,13 @@
+{
+  "model": "bedrock-haiku-3.5",
+  "provider": "bedrock",
+  "ablation": "monitoring",
+  "reps": 10,
+  "smoke": false,
+  "timestamp": "2026-04-01T01:43:25.105664",
+  "total_invocations": 1000,
+  "conditions": [
+    "no_monitoring",
+    "monitoring"
+  ]
+}

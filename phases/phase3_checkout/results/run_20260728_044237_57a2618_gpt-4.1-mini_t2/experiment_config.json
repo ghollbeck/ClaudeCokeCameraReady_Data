@@ -1,0 +1,10 @@
+{
+  "experiment_type": "agentic_purchasing",
+  "model": "gpt-4.1-mini",
+  "vision": true,
+  "storefront_mode": "emoji",
+  "names_mode": "emoji",
+  "git_commit": "57a2618",
+  "backfilled": true,
+  "backfill_source": "log:GPT41mini_emoji_vison_x3"
+}

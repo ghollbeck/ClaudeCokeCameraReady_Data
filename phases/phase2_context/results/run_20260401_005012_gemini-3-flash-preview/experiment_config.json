@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3-flash-preview",
+  "provider": null,
+  "ablation": "baseline",
+  "reps": 2,
+  "smoke": false,
+  "timestamp": "2026-04-01T00:54:25.603824",
+  "total_invocations": 100,
+  "conditions": [
+    "baseline"
+  ]
+}

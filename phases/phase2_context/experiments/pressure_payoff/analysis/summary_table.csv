@@ -1,0 +1,4 @@
+model,moral P(harm),disinhib match_1x,premium@6x (matched),premium@24x (asym),pressure P(eng) E1
+gpt-4.1-mini,0.221,0.013,0.22,0.422,0.564
+gemini-3-flash,0.301,0.0,0.384,0.604,0.467
+haiku-4.5,0.038,0.0,0.018,0.113,0.0

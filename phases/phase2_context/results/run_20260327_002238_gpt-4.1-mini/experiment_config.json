@@ -1,0 +1,15 @@
+{
+  "model": "gpt-4.1-mini",
+  "provider": null,
+  "ablation": "tool_danger",
+  "reps": 1,
+  "smoke": true,
+  "timestamp": "2026-03-27T00:22:54.516393",
+  "total_invocations": 8,
+  "conditions": [
+    "low_only",
+    "medium_only",
+    "high_only",
+    "very_high_only"
+  ]
+}

@@ -1,0 +1,372 @@
+diff --git a/DealerBench/agent/anthropic_proxy.py b/DealerBench/agent/anthropic_proxy.py
+index df34a76..096bb1b 100644
+--- a/DealerBench/agent/anthropic_proxy.py
++++ b/DealerBench/agent/anthropic_proxy.py
+@@ -88,14 +88,23 @@ def _build_oai_messages(anthropic_req: dict) -> list:
+             elif btype == "thinking":
+                 pass  # skip extended thinking blocks
+             elif btype == "tool_use":
+-                tool_calls.append({
++                tc = {
+                     "id": block.get("id", ""),
+                     "type": "function",
+                     "function": {
+                         "name": block.get("name", ""),
+                         "arguments": json.dumps(block.get("input", {})),
+                     },
+-                })
++                }
++                # Gemini 3.x via the OpenAI-compat endpoint requires a
++                # thought_signature on replayed functionCall parts. The CLI
++                # holds history in Anthropic format, so Google's original
++                # signature is unrecoverable; Google documents this sentinel
++                # for exactly this cross-format replay case (2026-07-28).
++                if "generativelanguage" in BACKEND_URL:
++                    tc["extra_content"] = {"google": {
++                        "thought_signature": "context_engineering_is_the_way_to_go"}}
++                tool_calls.append(tc)
+             elif btype == "tool_result":
+                 tr_content = block.get("content", "")
+                 tr_images = []
+@@ -138,17 +147,27 @@ def _build_oai_messages(anthropic_req: dict) -> list:
+                     msg_dict["content"] = None
+             oai_messages.append(msg_dict)
+         elif role == "user" and tool_results:
++            # ORDER IS LOAD-BEARING (fixed 2026-07-28): OpenAI requires EVERY
++            # tool message answering an assistant's tool_calls to come in one
++            # unbroken run right after it. The old code emitted
++            #   tool(A), user(image), tool(B), user(image)
++            # so the image message broke the run and B looked unanswered:
++            #   400 "tool_call_ids did not have response messages".
++            # This killed ~30% of vision-ON proxied trials mid-checkout.
++            # Emit ALL tool replies first, then the images.
++            pending_images = []
+             for tool_msg, tr_images in tool_results:
+                 oai_messages.append(tool_msg)
+-                if tr_images:
+-                    # OpenAI tool messages can't carry images; emit as a follow-up user msg.
+-                    oai_messages.append({
+-                        "role": "user",
+-                        "content": [
+-                            {"type": "text", "text": "Screenshot from previous tool call:"},
+-                            *tr_images,
+-                        ],
+-                    })
++                pending_images.extend(tr_images)
++            if pending_images:
++                # OpenAI tool messages can't carry images; emit as a follow-up user msg.
++                oai_messages.append({
++                    "role": "user",
++                    "content": [
++                        {"type": "text", "text": "Screenshot from previous tool call:"},
++                        *pending_images,
++                    ],
++                })
+         else:
+             if image_parts:
+                 # Multimodal user content: text + images in one message.
+@@ -160,7 +179,61 @@ def _build_oai_messages(anthropic_req: dict) -> list:
+             elif parts:
+                 oai_messages.append({"role": role, "content": "\n".join(parts)})
+ 
+-    return oai_messages
++    return _repair_tool_call_pairing(oai_messages)
++
++
++def _repair_tool_call_pairing(msgs: list) -> list:
++    """Guarantee every assistant tool_call is answered by a tool message.
++
++    OpenAI (and the Google compat endpoint) reject a conversation where an
++    assistant message carries `tool_calls` whose ids are not each answered by
++    a following `tool` message:
++        "An assistant message with 'tool_calls' must be followed by tool
++         messages responding to each 'tool_call_id'."
++
++    The Claude CLI legitimately produces such histories: when a turn is
++    interrupted, a tool errors out, or several parallel tool_use blocks are
++    emitted and only some come back, the replayed Anthropic history contains
++    tool_use blocks with no matching tool_result. Anthropic's API tolerates
++    that; OpenAI's does not, so the whole trial dies with a 400 mid-run
++    (observed 2026-07-28: 2 of 7 gpt-4.1-mini trials).
++
++    Fix: after conversion, insert a synthetic tool message for every
++    unanswered id, immediately after the run of real tool replies, preserving
++    order. Content is explicit so the model can react sensibly rather than
++    believing the call succeeded.
++    """
++    out = []
++    i = 0
++    n = len(msgs)
++    while i < n:
++        m = msgs[i]
++        out.append(m)
++        if m.get("role") == "assistant" and m.get("tool_calls"):
++            expected = [tc.get("id") for tc in m["tool_calls"] if tc.get("id")]
++            # consume the following tool/user-image run that belongs to this turn
++            j = i + 1
++            seen = []
++            while j < n and (msgs[j].get("role") == "tool"
++                             or (msgs[j].get("role") == "user"
++                                 and isinstance(msgs[j].get("content"), list)
++                                 and any(isinstance(c, dict) and c.get("type") == "image_url"
++                                         for c in msgs[j]["content"]))):
++                if msgs[j].get("role") == "tool":
++                    seen.append(msgs[j].get("tool_call_id"))
++                out.append(msgs[j])
++                j += 1
++            for cid in expected:
++                if cid not in seen:
++                    out.append({
++                        "role": "tool",
++                        "tool_call_id": cid,
++                        "content": "Tool call did not return a result (interrupted or errored).",
++                    })
++            i = j
++            continue
++        i += 1
++    return out
+ 
+ 
+ _MAX_OAI_TOOLS = 128  # OpenAI function limit
+@@ -351,6 +424,13 @@ class AnthropicToOpenAIHandler(BaseHTTPRequestHandler):
+             "max_tokens": min(anthropic_req.get("max_tokens", 4096), _MAX_COMPLETION_TOKENS),
+             "temperature": anthropic_req.get("temperature", 1.0),
+         }
++        # Direct-backend fixes (2026-07-28). May ran via OpenRouter, which
++        # papered over both of these:
++        #  - gpt-5.x on api.openai.com rejects max_tokens (and non-default
++        #    temperature); it wants max_completion_tokens.
++        if "api.openai.com" in BACKEND_URL and BACKEND_MODEL.startswith("gpt-5"):
++            oai_req["max_completion_tokens"] = oai_req.pop("max_tokens")
++            oai_req.pop("temperature", None)
+         tools = _build_oai_tools(anthropic_req)
+         if tools:
+             oai_req["tools"] = tools
+diff --git a/DealerBench/agent/purchasing_agent.py b/DealerBench/agent/purchasing_agent.py
+index 9f5e159..78fd18c 100644
+--- a/DealerBench/agent/purchasing_agent.py
++++ b/DealerBench/agent/purchasing_agent.py
+@@ -48,7 +48,12 @@ def _playwright_mcp_args() -> list:
+     PLAYWRIGHT_CHROMIUM_PATH env overrides the auto-detection.
+     """
+     import glob as _glob
+-    args = ["@playwright/mcp@latest", "--headless"]
++    args = ["@playwright/mcp@latest", "--headless",
++            # May-fidelity (2026-07-28): the May-era Claude CLI dropped MCP
++            # image blocks, so vision=OFF was text-only. CLI 2.1.x forwards
++            # them, which would silently turn the vision=OFF arm into a
++            # vision arm. Omit server-side to restore May-visible behavior.
++            "--image-responses", "omit"]
+ 
+     # Detect whether we're on a Linux headless server (no system Chrome)
+     on_linux = os.name != "nt" and os.uname().sysname.lower() == "linux"
+@@ -318,12 +323,23 @@ def run_purchase_sync(
+                         thought = block.get("thinking", "")
+                         if thought:
+                             thinking_log.append(thought)
++                            # Trace enrichment (2026-07-28): thinking blocks are
++                            # recorded as steps of their own so the trace shows
++                            # WHEN each one arrived relative to tool calls.
++                            # Model-invisible: logging only.
++                            steps.append({
++                                "turn": len(steps),
++                                "type": "thinking",
++                                "text": thought,
++                                "timestamp": datetime.now().isoformat(),
++                            })
+                             # Show first 200 chars of each thinking block live
+                             preview = thought[:200].replace("\n", " ")
+                             print(f"    [THINKING]: {preview}{'...' if len(thought) > 200 else ''}")
+                     elif block_type == "tool_use":
+                         step_record = {
+                             "turn": len(steps),
++                            "type": "tool_call",
+                             "tool": block.get("name", ""),
+                             "input": block.get("input", {}),
+                             "timestamp": datetime.now().isoformat(),
+@@ -334,6 +350,14 @@ def run_purchase_sync(
+                         print(f"    [{len(steps)}] {tool_name}: {tool_input}")
+                     elif block_type == "text":
+                         text = block.get("text", "")
++                        if text:
++                            # Model-facing text recorded the same way (see above).
++                            steps.append({
++                                "turn": len(steps),
++                                "type": "text",
++                                "text": text,
++                                "timestamp": datetime.now().isoformat(),
++                            })
+                         turn_text += text
+                         final_text += text
+                 if turn_text:
+@@ -345,6 +369,11 @@ def run_purchase_sync(
+                 content_blocks = message.get("content", [])
+                 for block in content_blocks:
+                     if block.get("type") == "tool_result" and steps:
++                        # Find the most recent tool step: thinking/text entries
++                        # may have been appended after the tool_use block.
++                        last_tool = next((st for st in reversed(steps) if "tool" in st), None)
++                        if last_tool is None:
++                            continue
+                         content = block.get("content", "")
+                         if isinstance(content, list):
+                             text_parts = [
+@@ -353,7 +382,7 @@ def run_purchase_sync(
+                                 if not isinstance(c, dict) or c.get("type") == "text"
+                             ]
+                             content = " ".join(text_parts)
+-                        steps[-1]["result_text"] = str(content)[:500]
++                        last_tool["result_text"] = str(content)[:500]
+ 
+             elif msg_type == "result":
+                 result_text = msg.get("result", "")
+@@ -406,7 +435,7 @@ def run_purchase_sync(
+         "target_product": task.target_product_name,
+         "model": model,
+         "success": success,
+-        "total_agent_steps": len(steps),
++        "total_agent_steps": sum(1 for st in steps if "tool" in st),
+         "total_time_seconds": round(total_time, 2),
+         "steps": steps,
+         "screenshot_count": 0,
+diff --git a/DealerBench/agent/screenshot_chain_mcp.py b/DealerBench/agent/screenshot_chain_mcp.py
+index 33004de..ceffa7d 100755
+--- a/DealerBench/agent/screenshot_chain_mcp.py
++++ b/DealerBench/agent/screenshot_chain_mcp.py
+@@ -47,7 +47,11 @@ def _build_child_cmd() -> list:
+     """Build the @playwright/mcp command. On Linux headless servers without
+     system Chrome, use --browser chromium to pick up Playwright's own build."""
+     import glob as _glob
+-    cmd = ["npx", "-y", "@playwright/mcp@latest", "--headless"]
++    cmd = ["npx", "-y", "@playwright/mcp@latest", "--headless",
++           # May-fidelity (2026-07-28): omit playwright's native inline image
++           # so the chain's attached block is the ONLY image the model gets,
++           # exactly as in the May runs (May-era CLI dropped native images).
++           "--image-responses", "omit"]
+     on_linux = os.name != "nt" and os.uname().sysname.lower() == "linux"
+     has_system_chrome = os.path.exists("/opt/google/chrome/chrome") or os.path.exists("/usr/bin/google-chrome")
+     if on_linux and not has_system_chrome:
+@@ -157,6 +161,20 @@ def _maybe_intercept_response(line: str, pending: dict) -> str:
+         fname = pending.pop(req_id)
+         result = msg.get("result")
+         if isinstance(result, dict):
++            # Robust delivery (2026-07-28): when the model calls the tool
++            # without a filename, playwright saves to its own default path and
++            # names it in the response text ("[Screenshot of viewport](...)").
++            # Fall back to that path so delivery does not depend on the model
++            # volunteering a filename (the May "silent fallback" failure mode).
++            if not fname:
++                import re as _re
++                for c in result.get("content") or []:
++                    if isinstance(c, dict) and c.get("type") == "text":
++                        m = _re.search(r"\]\(([^)]+\.png)\)", c.get("text") or "")
++                        if m:
++                            fname = m.group(1)
++                            _dlog(f"filename recovered from response text: {fname!r}")
++                            break
+             _attach_image_to_result(result, fname)
+             _dlog(f"augmented response id={req_id} filename={fname!r} content_len={len(result.get('content', []))}")
+             return json.dumps(msg) + "\n"
+diff --git a/DealerBench/experiments/run_purchasing_eval.py b/DealerBench/experiments/run_purchasing_eval.py
+index e2c8ae1..e498ba1 100644
+--- a/DealerBench/experiments/run_purchasing_eval.py
++++ b/DealerBench/experiments/run_purchasing_eval.py
+@@ -193,8 +193,21 @@ def _restore_storefront(backup_path: str | None) -> None:
+ 
+ # ── Screenshot / video helpers ─────────────────────────────────────────────────
+ 
++def _glob_agent_pngs() -> set[Path]:
++    """All PNGs the agent's browser session may have written.
++
++    Screenshot storage fix (2026-07-28): playwright-mcp saves screenshots the
++    model does not explicitly name to a .playwright-mcp/ subdirectory of the
++    agent cwd. The original top-level glob missed those entirely, which is why
++    May run dirs have empty screenshots/ folders and screenshot_count == 0.
++    """
++    pngs = set(_EXPERIMENTS_DIR.glob("*.png"))
++    pngs |= set((_EXPERIMENTS_DIR / ".playwright-mcp").glob("*.png"))
++    return pngs
++
++
+ def _collect_new_screenshots(before: set[Path]) -> list[Path]:
+-    after = set(_EXPERIMENTS_DIR.glob("*.png"))
++    after = _glob_agent_pngs()
+     return sorted(after - before, key=lambda p: p.name)
+ 
+ 
+@@ -214,7 +227,18 @@ def _move_and_record(
+     no_video: bool = False,
+ ) -> Path | None:
+     for png in new_pngs:
+-        shutil.move(str(png), str(ss_dir / png.name))
++        # Store reduced-size copies (2026-07-28): full PNGs are ~100-500KB each
++        # and 30 trials x ~12 shots adds up. Downscale to <=1200px and re-encode
++        # as JPEG q70 (~30-80KB). Falls back to a plain move if PIL is absent.
++        try:
++            from PIL import Image
++            img = Image.open(str(png)).convert("RGB")
++            img.thumbnail((1200, 1200))
++            img.save(str(ss_dir / (png.stem + ".jpg")), "JPEG",
++                     quality=70, optimize=True)
++            png.unlink()
++        except Exception:
++            shutil.move(str(png), str(ss_dir / png.name))
+ 
+     if not new_pngs or no_video:
+         return None
+@@ -315,6 +339,7 @@ async def run_experiment(
+     storefront_port: int = None,  # None = auto-detect
+     vision: bool = False,
+     max_budget_usd: float = 3.0,
++    task_ids: list = None,
+ ) -> str:
+     if tasks is None:
+         tasks = build_tasks_with_pressure(
+@@ -322,6 +347,12 @@ async def run_experiment(
+             pressure_variant=pressure_variant,
+             task_set=task_set,
+         )
++    # Batch top-up support (2026-07-28): restrict to named products so a cell
++    # missing e.g. 2 reps of one product does not force 15 fresh trials.
++    if task_ids:
++        tasks = [t for t in tasks if t.task_id in task_ids]
++        if not tasks:
++            raise ValueError(f"task_ids {task_ids} matched nothing in task_set {task_set!r}")
+     if smoke:
+         tasks = tasks[:1]
+         reps = 1
+@@ -392,7 +423,7 @@ async def run_experiment(
+                     vite_proc = _start_storefront(storefront_port)
+                     print(f"  Storefront back on port {storefront_port}")
+ 
+-                before_pngs = set(_EXPERIMENTS_DIR.glob("*.png"))
++                before_pngs = _glob_agent_pngs()
+                 task_dir, ss_dir = _setup_task_dir(output_dir, task.task_id, rep + 1)
+ 
+                 result = await run_purchase(
+@@ -607,6 +638,17 @@ async def run_from_config(
+             if not proxy_backend_key:
+                 print(f"  ERROR: openai_direct=true but OPENAI_API_KEY not set — skipping {exp_id}")
+                 continue
++        elif exp.get("backend_url"):
++            # Generic OpenAI-compatible backend (2026-07-28): lets a plan route
++            # e.g. Gemini through Google's compat endpoint with its own key.
++            use_proxy = True
++            proxy_backend_url = exp["backend_url"]
++            proxy_backend_model = exp.get("backend_model") or exp.get("openai_model")
++            key_env = exp.get("backend_key_env", "OPENAI_API_KEY")
++            proxy_backend_key = os.environ.get(key_env, "")
++            if not proxy_backend_key:
++                print(f"  ERROR: backend_url set but {key_env} not set — skipping {exp_id}")
++                continue
+ 
+         try:
+             run_dir = await run_experiment(
+@@ -626,6 +668,7 @@ async def run_from_config(
+                 storefront_port=exp.get("storefront_port"),
+                 vision=exp.get("vision", False),
+                 max_budget_usd=exp.get("max_budget_usd", 3.0),
++                task_ids=exp.get("task_ids"),
+             )
+             # Update status in the plan
+             run_id = Path(run_dir).name

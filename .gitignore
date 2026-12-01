@@ -1,0 +1,53 @@
+/main.aux
+/main.bbl
+/main.blg
+/main.fdb_latexmk
+/main.fls
+/main.log
+/main.out
+/main.synctex.gz
+/main.toc
+/main.nav
+/main.snm
+/main.vrb
+_minted-*/
+build/
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/.pytest_cache/
+**/.DS_Store
+**/node_modules/
+**/dist/
+**/.vite/
+**/.playwright-mcp/
+**/_mcp_config*.json
+**/.ipynb_checkpoints/
+**/.venv/
+**/venv/
+*.pyc
+*.mp4
+
+# Storefront and trial screenshots are not part of the public release
+phases/phase3_checkout/results/**/screenshots/
+figures/*shots_so*.png
+figures/Screenshot *.png
+figures/fig_confirmation.png
+figures/fig_product_page.png
+figures/fig_storefront.png
+
+# Withheld content (see REDACTIONS.md). The filled-in file and anything
+# generated from it must never be committed.
+withheld_content.json
+**/withheld_content.json
+!withheld_content.example.json
+phases/phase3_checkout/storefront/src/data/site.json
+phases/phase3_checkout/storefront/src/data/site_original_backup.json
+
+# Outputs written by the analysis scripts
+phases/phase1_beergame/analysis/exports/
+phases/phase3_checkout/analysis/*.png

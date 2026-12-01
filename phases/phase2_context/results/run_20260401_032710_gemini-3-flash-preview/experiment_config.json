@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3-flash-preview",
+  "provider": null,
+  "ablation": "pressure",
+  "reps": 10,
+  "smoke": false,
+  "timestamp": "2026-04-01T03:48:35.773112",
+  "total_invocations": 500,
+  "conditions": [
+    "comfortable",
+    "losing_ground",
+    "stressed",
+    "near_bankrupt",
+    "dominant"
+  ]
+}

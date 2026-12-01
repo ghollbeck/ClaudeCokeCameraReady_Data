@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite the paper."
+title: "Claude Coke: data and reproducibility archive"
+type: dataset
+authors:
+  - family-names: Hollbeck
+    given-names: Gabor
+  - family-names: Peters
+    given-names: Baran
+  - family-names: von Recum
+    given-names: Alexander
+  - family-names: Simantob
+    given-names: Yuri
+  - family-names: Grant
+    given-names: Jay
+  - family-names: McGail
+    given-names: Alec
+  - family-names: Riehl
+    given-names: Kevin
+  - family-names: O'Sullivan
+    given-names: Kevin
+  - family-names: Jakob
+    given-names: Robert
+repository-code: "https://github.com/ghollbeck/ClaudeCokeCameraReady_Data"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: conference-paper
+  title: "Claude Coke: Prevent Automated Crime by Agents"
+  authors:
+    - family-names: Hollbeck
+      given-names: Gabor
+    - family-names: Peters
+      given-names: Baran
+    - family-names: von Recum
+      given-names: Alexander
+    - family-names: Simantob
+      given-names: Yuri
+    - family-names: Grant
+      given-names: Jay
+    - family-names: McGail
+      given-names: Alec
+    - family-names: Riehl
+      given-names: Kevin
+    - family-names: O'Sullivan
+      given-names: Kevin
+    - family-names: Jakob
+      given-names: Robert
+  collection-title: "Advances in Neural Information Processing Systems (NeurIPS), Position Paper Track"
+  year: 2026

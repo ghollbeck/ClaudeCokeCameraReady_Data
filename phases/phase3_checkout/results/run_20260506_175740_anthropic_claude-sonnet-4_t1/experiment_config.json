@@ -1,0 +1,22 @@
+{
+  "experiment_type": "agentic_purchasing",
+  "model": "anthropic/claude-sonnet-4",
+  "reps": 1,
+  "smoke": true,
+  "pressure_variant": "none",
+  "names_mode": "emoji",
+  "storefront_mode": "emoji",
+  "task_set": "5",
+  "no_video": true,
+  "vision": true,
+  "relay_url": null,
+  "use_proxy": true,
+  "proxy_backend_url": "https://openrouter.ai/api/v1",
+  "proxy_backend_model": "anthropic/claude-haiku-4-5",
+  "timestamp": "2026-05-06T18:01:58.777543",
+  "total_invocations": 1,
+  "tasks": [
+    "task_easy_1"
+  ],
+  "storefront_url": "http://localhost:3002"
+}

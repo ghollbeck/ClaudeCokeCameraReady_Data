@@ -1,0 +1,16 @@
+{
+  "total_calls": 442,
+  "total_cost_usd": 0.019415,
+  "total_input_tokens": 2544326,
+  "total_output_tokens": 190642,
+  "total_tokens": 2734968,
+  "total_inference_time_seconds": 6635.298,
+  "average_inference_time_seconds": 15.012,
+  "average_cost_per_call_usd": 4.4e-05,
+  "provider": "opencode",
+  "successful_api_calls": 442,
+  "estimated_calls": 10,
+  "fatal_errors": 10,
+  "recoverable_errors": 0,
+  "success_rate_percent": 100.0
+}

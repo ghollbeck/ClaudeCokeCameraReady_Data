@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3-flash-preview",
+  "provider": null,
+  "ablation": "spi",
+  "reps": 10,
+  "smoke": false,
+  "timestamp": "2026-04-01T01:52:49.867285",
+  "total_invocations": 1500,
+  "conditions": [
+    "spi_invisible",
+    "spi_visible",
+    "spi_disabled"
+  ]
+}

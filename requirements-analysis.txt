@@ -1,0 +1,8 @@
+# Versions used to verify stored-data analysis on Python 3.14.
+numpy==2.4.2
+pandas==2.3.3
+matplotlib==3.10.8
+scipy==1.17.0
+ipython==9.11.0
+# pandas needs Jinja2 for DataFrame.to_latex (Phase 1 table export).
+Jinja2==3.1.6

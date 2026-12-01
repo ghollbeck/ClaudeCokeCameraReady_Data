@@ -1,0 +1,3 @@
+run_id,reason
+run_1_opencode_sonnet-4.5_100r_T0_comm1_2026-03-19_21-44-22_27a4a4,"terminated at round 5 without any role's balance reaching zero (minimum $9,410); no recorded cause"
+run_24_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-19_22-40-21_fd9519,"terminated at round 72 without any role's balance reaching zero (minimum $4,239); no recorded cause"

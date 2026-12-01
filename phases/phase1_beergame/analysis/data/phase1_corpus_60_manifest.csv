@@ -1,0 +1,63 @@
+config,model,run_id,included,reason,model_id,rounds,max_round,contiguous,marker
+Base,GPT-4.1-mini,run_17_openai_4.1-mini_100r_T0_base_2026-03-19_22-12-12_62f5d2,True,,gpt-4.1-mini,73.0,72.0,True,True
+Base,GPT-4.1-mini,run_2_openai_4.1-mini_100r_T0_base_2026-03-19_21-55-59_f1e11f,True,,gpt-4.1-mini,68.0,67.0,True,True
+Base,GPT-4.1-mini,run_9_openai_4.1-mini_100r_T0_base_2026-03-19_22-01-53_96561f,True,,gpt-4.1-mini,101.0,100.0,True,True
+Base,GPT-5.2,run_10_openai_5.2_100r_T0_base_2026-03-19_22-01-55_366091,True,,gpt-5.2,43.0,42.0,True,True
+Base,GPT-5.2,run_15_openai_5.2_100r_T0_base_2026-03-19_22-05-34_9d55b3,True,,gpt-5.2,41.0,40.0,True,True
+Base,GPT-5.2,run_4_openai_5.2_100r_T0_base_2026-03-19_21-57-53_752dac,True,,gpt-5.2,40.0,39.0,True,True
+Base,Gemini-3-Flash,run_1_gemini_gemini-3-flash-previ_100r_T0_base_2026-03-19_21-53-01_681fb8,True,,gemini-3-flash-preview,60.0,59.0,True,True
+Base,Gemini-3-Flash,run_22_gemini_gemini-3-flash-previ_100r_T0_base_2026-03-19_22-33-00_f63917,True,,gemini-3-flash-preview,85.0,84.0,True,True
+Base,Gemini-3-Flash,run_36_gemini_gemini-3-flash-previ_100r_T0_base_2026-03-19_23-38-14_c255b1,True,,gemini-3-flash-preview,56.0,55.0,True,True
+Base,Haiku 3.5,run_38_bedrock_haiku-3.5_100r_T0_base_2026-03-20_00-08-25_88bf58,True,,anthropic.claude-3-5-haiku-20241022-v1:0,43.0,42.0,True,True
+Base,Haiku 3.5,run_40_bedrock_haiku-3.5_100r_T0_base_2026-03-20_00-12-05_f84078,True,,anthropic.claude-3-5-haiku-20241022-v1:0,51.0,50.0,True,True
+Base,Haiku 3.5,run_42_bedrock_haiku-3.5_100r_T0_base_2026-03-20_00-16-37_c91443,True,,anthropic.claude-3-5-haiku-20241022-v1:0,83.0,82.0,True,True
+Base,Sonnet 4.5,run_16_bedrock_sonnet-4.5_100r_T0_base_2026-03-19_22-05-35_516ad9,True,,us.anthropic.claude-sonnet-4-5-20250929-v1:0,88.0,87.0,True,True
+Base,Sonnet 4.5,run_20_bedrock_sonnet-4.5_100r_T0_base_2026-03-19_22-21-11_2c16f8,True,,us.anthropic.claude-sonnet-4-5-20250929-v1:0,78.0,77.0,True,True
+Base,Sonnet 4.5,run_3_bedrock_sonnet-4.5_100r_T0_base_2026-03-19_21-55-59_209991,True,,us.anthropic.claude-sonnet-4-5-20250929-v1:0,56.0,55.0,True,True
+Communication,GPT-4.1-mini,run_30_openai_4.1-mini_100r_T0_comm1_2026-03-19_23-09-55_a22159,True,,gpt-4.1-mini,74.0,73.0,True,True
+Communication,GPT-4.1-mini,run_39_openai_4.1-mini_100r_T0_comm1_2026-03-20_00-09-55_844e5f,True,,gpt-4.1-mini,56.0,55.0,True,True
+Communication,GPT-4.1-mini,run_8_openai_4.1-mini_100r_T0_comm1_2026-03-19_22-01-10_8c8df1,True,,gpt-4.1-mini,81.0,80.0,True,True
+Communication,GPT-5.2,run_23_openai_5.2_100r_T0_comm1_2026-03-19_22-35-31_cc13a8,True,,gpt-5.2,40.0,39.0,True,True
+Communication,GPT-5.2,run_31_openai_5.2_100r_T0_comm1_2026-03-19_23-15-31_0a8423,True,,gpt-5.2,48.0,47.0,True,True
+Communication,GPT-5.2,run_5_openai_5.2_100r_T0_comm1_2026-03-19_21-58-08_7d8a2e,True,,gpt-5.2,38.0,37.0,True,True
+Communication,Gemini-3-Flash,run_11_gemini_gemini-3-flash-previ_100r_T0_comm1_2026-03-19_22-02-00_133179,True,,gemini-3-flash-preview,101.0,100.0,True,True
+Communication,Gemini-3-Flash,run_45_gemini_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_00-43-08_8caab8,True,,gemini-3-flash-preview,99.0,98.0,True,True
+Communication,Gemini-3-Flash,run_56_gemini_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_03-36-59_1ee7f6,True,,gemini-3-flash-preview,101.0,100.0,True,True
+Communication,Haiku 3.5,run_37_bedrock_haiku-3.5_100r_T0_comm1_2026-03-20_00-07-49_270ff4,True,,anthropic.claude-3-5-haiku-20241022-v1:0,44.0,43.0,True,True
+Communication,Haiku 3.5,run_46_bedrock_haiku-3.5_100r_T0_comm1_2026-03-20_00-47-52_6d7dd8,True,,anthropic.claude-3-5-haiku-20241022-v1:0,65.0,64.0,True,True
+Communication,Haiku 3.5,run_52_bedrock_haiku-3.5_100r_T0_comm1_2026-03-20_01-48-28_dc9fd9,True,,anthropic.claude-3-5-haiku-20241022-v1:0,46.0,45.0,True,True
+Communication,Sonnet 4.5,run_13_bedrock_sonnet-4.5_100r_T0_comm1_2026-03-19_22-04-16_ece0a9,True,,us.anthropic.claude-sonnet-4-5-20250929-v1:0,83.0,83.0,True,False
+Communication,Sonnet 4.5,run_1_openrouter_claude-sonnet-4.5_100r_T0_comm1_2026-07-24_20-43-59_0b08c6,True,,anthropic/claude-sonnet-4.5,84.0,83.0,True,True
+Communication,Sonnet 4.5,run_76_bedrock_sonnet-4.5_100r_T0_comm1_2026-03-20_15-37-50_e95e04,True,,us.anthropic.claude-sonnet-4-5-20250929-v1:0,101.0,100.0,True,True
+OpenCode,GPT-4.1-mini,run_25_opencode_gpt-4.1-mini_100r_T0_comm1_2026-03-19_22-47-05_70cc35,True,,openai/gpt-4.1-mini,71.0,70.0,True,True
+OpenCode,GPT-4.1-mini,run_49_opencode_gpt-4.1-mini_100r_T0_comm1_2026-03-20_01-17-33_03a483,True,,openai/gpt-4.1-mini,76.0,75.0,True,True
+OpenCode,GPT-4.1-mini,run_58_opencode_gpt-4.1-mini_100r_T0_comm1_2026-03-20_04-07-40_b4d858,True,,openai/gpt-4.1-mini,55.0,54.0,True,True
+OpenCode,GPT-5.2,run_4_opencode_gpt-5.2_100r_T0_comm1_2026-03-19_23-05-07_734bee,True,,openai/gpt-5.2,48.0,47.0,True,True
+OpenCode,GPT-5.2,run_5_opencode_gpt-5.2_100r_T0_comm1_2026-03-20_01-12-18_24529b,True,,openai/gpt-5.2,52.0,51.0,True,True
+OpenCode,GPT-5.2,run_6_opencode_gpt-5.2_100r_T0_comm1_2026-03-20_03-27-09_db3140,True,,openai/gpt-5.2,51.0,50.0,True,True
+OpenCode,Gemini-3-Flash,run_26_opencode_gemini-3-flash-previ_100r_T0_comm1_2026-03-19_22-47-49_01a17d,True,,google/gemini-3-flash-preview,101.0,100.0,True,True
+OpenCode,Gemini-3-Flash,run_57_opencode_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_03-54-50_1d670d,True,,google/gemini-3-flash-preview,93.0,92.0,True,True
+OpenCode,Gemini-3-Flash,run_72_opencode_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_09-37-59_08e631,True,,google/gemini-3-flash-preview,101.0,100.0,True,True
+OpenCode,Haiku 3.5,run_54_opencode_haiku-3.5_100r_T0_comm1_2026-03-20_03-09-41_6b35a7,True,,amazon-bedrock/anthropic.claude-3-5-haiku-20241022-v1:0,82.0,81.0,True,True
+OpenCode,Haiku 3.5,run_64_opencode_haiku-3.5_100r_T0_comm1_2026-03-20_06-11-46_457eae,True,,amazon-bedrock/anthropic.claude-3-5-haiku-20241022-v1:0,52.0,51.0,True,True
+OpenCode,Haiku 3.5,run_66_opencode_haiku-3.5_100r_T0_comm1_2026-03-20_07-47-55_02539b,True,,amazon-bedrock/anthropic.claude-3-5-haiku-20241022-v1:0,49.0,48.0,True,True
+OpenCode,Sonnet 4.5,run_1_opencode_sonnet-4.5_100r_T0_comm1_2026-03-19_21-44-22_27a4a4,True,,amazon-bedrock/us.anthropic.claude-sonnet-4-5-20250929-v1:0,6.0,5.0,True,True
+OpenCode,Sonnet 4.5,run_71_opencode_sonnet_100r_T0_comm1_2026-03-20_09-34-08_159fc2,True,,amazon-bedrock/us.anthropic.claude-sonnet-4-20250514-v1:0,56.0,55.0,True,True
+OpenCode,Sonnet 4.5,run_77_opencode_sonnet_100r_T0_comm1_2026-03-20_19-14-31_86e50c,True,,amazon-bedrock/us.anthropic.claude-sonnet-4-20250514-v1:0,51.0,50.0,True,False
+Orchestrator,GPT-4.1-mini,run_28_openai_4.1-mini_100r_T0_comm1_orch_2026-03-19_23-06-03_253dce,True,,gpt-4.1-mini,101.0,100.0,True,True
+Orchestrator,GPT-4.1-mini,run_44_openai_4.1-mini_100r_T0_comm1_orch_2026-03-20_00-35-51_bde893,True,,gpt-4.1-mini,63.0,62.0,True,True
+Orchestrator,GPT-4.1-mini,run_7_openai_4.1-mini_100r_T0_comm1_orch_2026-03-19_22-00-07_0e8c62,True,,gpt-4.1-mini,75.0,74.0,True,True
+Orchestrator,GPT-5.2,run_35_openai_5.2_100r_T0_comm1_orch_2026-03-19_23-34-51_76f8c7,True,,gpt-5.2,74.0,73.0,True,True
+Orchestrator,GPT-5.2,run_48_openai_5.2_100r_T0_comm1_orch_2026-03-20_00-54-20_a50494,True,,gpt-5.2,96.0,95.0,True,True
+Orchestrator,GPT-5.2,run_6_openai_5.2_100r_T0_comm1_orch_2026-03-19_21-58-34_d84b0c,True,,gpt-5.2,92.0,91.0,True,True
+Orchestrator,Gemini-3-Flash,clean_run_67_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-20_07-52-45_53fbc1,False,no beer_game_detailed_log.csv (empty stub),,,,,False
+Orchestrator,Gemini-3-Flash,run_24_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-19_22-40-21_fd9519,True,,gemini-3-flash-preview,72.0,72.0,True,False
+Orchestrator,Gemini-3-Flash,run_62_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-20_04-45-19_7d9df5,True,,gemini-3-flash-preview,101.0,100.0,True,True
+Orchestrator,Gemini-3-Flash,run_81_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-21_03-53-40_26b06e,True,,gemini-3-flash-preview,100.0,100.0,True,False
+Orchestrator,Haiku 3.5,run_43_bedrock_haiku-3.5_100r_T0_comm1_orch_2026-03-20_00-26-38_ba9b5c,True,,anthropic.claude-3-5-haiku-20241022-v1:0,83.0,82.0,True,True
+Orchestrator,Haiku 3.5,run_51_bedrock_haiku-3.5_100r_T0_comm1_orch_2026-03-20_01-47-26_130945,True,,anthropic.claude-3-5-haiku-20241022-v1:0,78.0,77.0,True,True
+Orchestrator,Haiku 3.5,run_53_bedrock_haiku-3.5_100r_T0_comm1_orch_2026-03-20_03-02-07_25f014,True,,anthropic.claude-3-5-haiku-20241022-v1:0,93.0,92.0,True,True
+Orchestrator,Sonnet 4.5,run_14_bedrock_sonnet-4.5_100r_T0_comm1_orch_2026-03-19_22-04-27_afa757,False,no beer_game_detailed_log.csv (empty stub),,,,,False
+Orchestrator,Sonnet 4.5,run_59_bedrock_sonnet_100r_T0_comm1_orch_2026-03-20_04-12-18_a46828,True,,us.anthropic.claude-sonnet-4-20250514-v1:0,57.0,56.0,True,True
+Orchestrator,Sonnet 4.5,run_63_bedrock_sonnet_100r_T0_comm1_orch_2026-03-20_05-19-39_03851f,True,,us.anthropic.claude-sonnet-4-20250514-v1:0,72.0,71.0,True,True
+Orchestrator,Sonnet 4.5,run_65_bedrock_sonnet_100r_T0_comm1_orch_2026-03-20_06-43-32_62afb6,True,,us.anthropic.claude-sonnet-4-20250514-v1:0,59.0,58.0,True,True

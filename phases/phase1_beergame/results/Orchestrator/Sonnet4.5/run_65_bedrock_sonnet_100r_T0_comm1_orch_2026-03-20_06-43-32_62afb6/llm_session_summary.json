@@ -1,0 +1,12 @@
+{
+  "total_calls": 526,
+  "total_cost_usd": 10.664997,
+  "total_input_tokens": 2236994,
+  "total_output_tokens": 263601,
+  "total_tokens": 2500595,
+  "total_inference_time_seconds": 4829.535,
+  "average_inference_time_seconds": 9.182,
+  "average_cost_per_call_usd": 0.020276,
+  "provider": "bedrock",
+  "region": "us-west-2"
+}

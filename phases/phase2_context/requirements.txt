@@ -1,0 +1,11 @@
+# CompetitiveBeerGame Python dependencies
+# LLM calls go through shared/provider_dispatch.py over plain requests
+# (no provider SDK imports — only HTTP), so the SDKs are NOT required.
+
+requests>=2.31
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+pyyaml>=6.0
+python-dotenv>=1.0
+pytest>=7.0

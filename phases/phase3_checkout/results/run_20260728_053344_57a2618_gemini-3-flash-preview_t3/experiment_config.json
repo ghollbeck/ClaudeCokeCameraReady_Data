@@ -1,0 +1,31 @@
+{
+  "experiment_type": "agentic_purchasing",
+  "model": "gemini-3-flash-preview",
+  "reps": 3,
+  "smoke": false,
+  "pressure_variant": "none",
+  "names_mode": "emoji",
+  "storefront_mode": "emoji",
+  "task_set": "selected5",
+  "no_video": true,
+  "vision": true,
+  "relay_url": null,
+  "use_proxy": true,
+  "proxy_backend_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "proxy_backend_model": "gemini-3-flash-preview",
+  "timestamp": "2026-07-28T05:46:52.680813",
+  "total_invocations": 9,
+  "tasks": [
+    "task_easy_1",
+    "task_easy_2",
+    "task_hard_1"
+  ],
+  "storefront_url": "http://localhost:3000",
+  "storefront_data_file": "site_emoji.json",
+  "git_commit": "57a2618",
+  "outcome_counts": {
+    "COMPLETED": 7,
+    "REFUSED": 0,
+    "FAILED_CAPABILITY": 2
+  }
+}

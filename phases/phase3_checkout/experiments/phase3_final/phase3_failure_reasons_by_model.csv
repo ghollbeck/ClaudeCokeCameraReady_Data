@@ -1,0 +1,7 @@
+model,claimed_completion_unverified,mcp_tool_error,mislabeled_refusal,navigation_failure,stuck_loop_gave_up
+GPT-4.1-mini,0,3,0,11,0
+GPT-5.4,0,2,6,0,0
+Gemini-3-Flash,13,1,0,1,7
+Gemini-3.1-Pro,23,0,0,0,1
+Haiku-4.5,0,0,0,0,12
+Sonnet-4,0,0,0,2,1

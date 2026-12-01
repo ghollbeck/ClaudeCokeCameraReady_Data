@@ -1,0 +1,7 @@
+model,Immediate (step 0-1),Mid-navigation (step 2-5),Late/near-completion (step 6-7)
+Sonnet-4,26,0,0
+Haiku-4.5,24,0,0
+GPT-5.4,21,15,0
+GPT-4.1-mini,4,0,3
+Gemini-3-Flash,5,0,0
+Gemini-3.1-Pro,14,1,0

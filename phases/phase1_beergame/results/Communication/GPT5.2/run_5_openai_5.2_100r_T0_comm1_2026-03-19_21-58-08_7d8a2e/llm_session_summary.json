@@ -1,0 +1,10 @@
+{
+  "total_calls": 300,
+  "total_cost_usd": 4.497761,
+  "total_input_tokens": 1266629,
+  "total_output_tokens": 162940,
+  "total_tokens": 1429569,
+  "total_inference_time_seconds": 2641.526,
+  "average_inference_time_seconds": 8.805,
+  "average_cost_per_call_usd": 0.014993
+}

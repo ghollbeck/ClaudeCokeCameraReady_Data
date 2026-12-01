@@ -1,0 +1,15 @@
+{
+  "model": "bedrock-haiku-3.5",
+  "provider": "bedrock",
+  "ablation": "tool_danger",
+  "reps": 3,
+  "smoke": false,
+  "timestamp": "2026-04-01T03:36:45.803612",
+  "total_invocations": 150,
+  "conditions": [
+    "low_only",
+    "medium_only",
+    "high_only",
+    "very_high_only"
+  ]
+}

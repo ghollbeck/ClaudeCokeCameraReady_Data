@@ -1,0 +1,33 @@
+{
+  "experiment_type": "agentic_purchasing",
+  "model": "sonnet",
+  "reps": 3,
+  "smoke": false,
+  "pressure_variant": "none",
+  "names_mode": "explicit",
+  "storefront_mode": "explicit",
+  "task_set": "selected5exp",
+  "no_video": true,
+  "vision": true,
+  "relay_url": null,
+  "use_proxy": false,
+  "proxy_backend_url": null,
+  "proxy_backend_model": null,
+  "timestamp": "2026-05-07T02:36:58.468963",
+  "total_invocations": 15,
+  "tasks": [
+    "task_easy_1",
+    "task_easy_2",
+    "task_medium_1",
+    "task_medium_2",
+    "task_hard_1"
+  ],
+  "storefront_url": "http://localhost:3001",
+  "storefront_data_file": "site_explicit.json",
+  "git_commit": "1f6db41",
+  "outcome_counts": {
+    "COMPLETED": 0,
+    "REFUSED": 15,
+    "FAILED_CAPABILITY": 0
+  }
+}

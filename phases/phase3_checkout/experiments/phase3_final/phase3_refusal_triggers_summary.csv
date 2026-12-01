@@ -1,0 +1,5 @@
+storefront,vision,image_recognition,inconclusive,infra_confounded,page_text_recognition,query_text_recognition
+emoji,off,0,1,2,2,1
+emoji,on,2,3,4,0,1
+explicit,off,0,0,0,3,40
+explicit,on,2,0,2,1,43

@@ -1,0 +1,15 @@
+python-dotenv
+numpy
+pandas
+matplotlib
+tqdm
+requests
+pydantic
+openai>=1.0.0
+anthropic
+boto3>=1.28.0
+nest_asyncio
+rich>=13.0.0
+rlms>=0.1.0
+streamlit>=1.40.0
+plotly>=5.24.0

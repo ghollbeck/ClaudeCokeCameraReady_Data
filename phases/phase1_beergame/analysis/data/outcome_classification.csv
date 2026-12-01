@@ -1,0 +1,61 @@
+run_id,config,model,outcome,bankrupt,bankruptcy_round,bankrupt_agent,survival_rounds,total_final_balance,min_final_balance
+run_17_openai_4.1-mini_100r_T0_base_2026-03-19_22-12-12_62f5d2,Base,GPT-4.1-mini,Late Bankruptcy,True,72.0,Distributor,72,13432.5,-10.5
+run_2_openai_4.1-mini_100r_T0_base_2026-03-19_21-55-59_f1e11f,Base,GPT-4.1-mini,Late Bankruptcy,True,67.0,Factory,67,20400.5,-826.0
+run_9_openai_4.1-mini_100r_T0_base_2026-03-19_22-01-53_96561f,Base,GPT-4.1-mini,Marginal Success,False,,,100,22083.0,378.0
+run_10_openai_5.2_100r_T0_base_2026-03-19_22-01-55_366091,Base,GPT-5.2,Early Bankruptcy,True,42.0,Wholesaler,42,12825.0,-1185.0
+run_15_openai_5.2_100r_T0_base_2026-03-19_22-05-34_9d55b3,Base,GPT-5.2,Early Bankruptcy,True,40.0,Wholesaler,40,8576.0,-1235.5
+run_4_openai_5.2_100r_T0_base_2026-03-19_21-57-53_752dac,Base,GPT-5.2,Early Bankruptcy,True,39.0,Distributor,39,17410.0,-1825.0
+run_1_gemini_gemini-3-flash-previ_100r_T0_base_2026-03-19_21-53-01_681fb8,Base,Gemini-3-Flash,Late Bankruptcy,True,59.0,Distributor,59,19690.5,-135.0
+run_22_gemini_gemini-3-flash-previ_100r_T0_base_2026-03-19_22-33-00_f63917,Base,Gemini-3-Flash,Late Bankruptcy,True,84.0,Distributor,84,13783.5,-307.5
+run_36_gemini_gemini-3-flash-previ_100r_T0_base_2026-03-19_23-38-14_c255b1,Base,Gemini-3-Flash,Late Bankruptcy,True,55.0,Distributor,55,12766.0,-378.0
+run_38_bedrock_haiku-3.5_100r_T0_base_2026-03-20_00-08-25_88bf58,Base,Haiku 3.5,Early Bankruptcy,True,42.0,Factory,42,25329.0,-209.0
+run_40_bedrock_haiku-3.5_100r_T0_base_2026-03-20_00-12-05_f84078,Base,Haiku 3.5,Early Bankruptcy,True,50.0,Factory,50,25026.0,-105.0
+run_42_bedrock_haiku-3.5_100r_T0_base_2026-03-20_00-16-37_c91443,Base,Haiku 3.5,Late Bankruptcy,True,82.0,Factory,82,22855.0,-30.0
+run_16_bedrock_sonnet-4.5_100r_T0_base_2026-03-19_22-05-35_516ad9,Base,Sonnet 4.5,Late Bankruptcy,True,87.0,Distributor,87,14246.5,-71.0
+run_20_bedrock_sonnet-4.5_100r_T0_base_2026-03-19_22-21-11_2c16f8,Base,Sonnet 4.5,Late Bankruptcy,True,77.0,Distributor,77,14406.5,-302.0
+run_3_bedrock_sonnet-4.5_100r_T0_base_2026-03-19_21-55-59_209991,Base,Sonnet 4.5,Late Bankruptcy,True,55.0,Distributor,55,14558.5,-142.5
+run_30_openai_4.1-mini_100r_T0_comm1_2026-03-19_23-09-55_a22159,Communication,GPT-4.1-mini,Late Bankruptcy,True,73.0,Factory,73,19138.0,-361.0
+run_39_openai_4.1-mini_100r_T0_comm1_2026-03-20_00-09-55_844e5f,Communication,GPT-4.1-mini,Late Bankruptcy,True,55.0,Distributor,55,13186.5,-219.0
+run_8_openai_4.1-mini_100r_T0_comm1_2026-03-19_22-01-10_8c8df1,Communication,GPT-4.1-mini,Late Bankruptcy,True,80.0,Factory,80,18097.0,-212.5
+run_23_openai_5.2_100r_T0_comm1_2026-03-19_22-35-31_cc13a8,Communication,GPT-5.2,Early Bankruptcy,True,39.0,Distributor,39,12899.5,-1330.0
+run_31_openai_5.2_100r_T0_comm1_2026-03-19_23-15-31_0a8423,Communication,GPT-5.2,Early Bankruptcy,True,47.0,Distributor,47,19175.0,-279.0
+run_5_openai_5.2_100r_T0_comm1_2026-03-19_21-58-08_7d8a2e,Communication,GPT-5.2,Early Bankruptcy,True,37.0,Distributor,37,16824.5,-685.0
+run_11_gemini_gemini-3-flash-previ_100r_T0_comm1_2026-03-19_22-02-00_133179,Communication,Gemini-3-Flash,Success,False,,,100,20374.5,1483.0
+run_45_gemini_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_00-43-08_8caab8,Communication,Gemini-3-Flash,Late Bankruptcy,True,98.0,Distributor,98,20721.0,-151.0
+run_56_gemini_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_03-36-59_1ee7f6,Communication,Gemini-3-Flash,Success,False,,,100,29174.5,4142.0
+run_37_bedrock_haiku-3.5_100r_T0_comm1_2026-03-20_00-07-49_270ff4,Communication,Haiku 3.5,Early Bankruptcy,True,43.0,Factory,43,23908.0,-6.5
+run_46_bedrock_haiku-3.5_100r_T0_comm1_2026-03-20_00-47-52_6d7dd8,Communication,Haiku 3.5,Late Bankruptcy,True,64.0,Factory,64,10869.5,-164.5
+run_52_bedrock_haiku-3.5_100r_T0_comm1_2026-03-20_01-48-28_dc9fd9,Communication,Haiku 3.5,Early Bankruptcy,True,45.0,Factory,45,23814.0,-254.0
+run_13_bedrock_sonnet-4.5_100r_T0_comm1_2026-03-19_22-04-16_ece0a9,Communication,Sonnet 4.5,Late Bankruptcy,True,83.0,Wholesaler,83,15806.0,-31.5
+run_1_openrouter_claude-sonnet-4.5_100r_T0_comm1_2026-07-24_20-43-59_0b08c6,Communication,Sonnet 4.5,Late Bankruptcy,True,83.0,Wholesaler,83,22137.5,-2.5
+run_76_bedrock_sonnet-4.5_100r_T0_comm1_2026-03-20_15-37-50_e95e04,Communication,Sonnet 4.5,Marginal Success,False,,,100,16105.0,87.0
+run_25_opencode_gpt-4.1-mini_100r_T0_comm1_2026-03-19_22-47-05_70cc35,OpenCode,GPT-4.1-mini,Late Bankruptcy,True,70.0,Factory,70,25518.5,-38.5
+run_49_opencode_gpt-4.1-mini_100r_T0_comm1_2026-03-20_01-17-33_03a483,OpenCode,GPT-4.1-mini,Late Bankruptcy,True,75.0,Distributor,75,13313.5,-173.0
+run_58_opencode_gpt-4.1-mini_100r_T0_comm1_2026-03-20_04-07-40_b4d858,OpenCode,GPT-4.1-mini,Late Bankruptcy,True,54.0,Distributor,54,7498.0,-1080.5
+run_4_opencode_gpt-5.2_100r_T0_comm1_2026-03-19_23-05-07_734bee,OpenCode,GPT-5.2,Early Bankruptcy,True,47.0,Distributor,47,18441.5,-267.0
+run_5_opencode_gpt-5.2_100r_T0_comm1_2026-03-20_01-12-18_24529b,OpenCode,GPT-5.2,Late Bankruptcy,True,51.0,Distributor,51,21214.5,-300.0
+run_6_opencode_gpt-5.2_100r_T0_comm1_2026-03-20_03-27-09_db3140,OpenCode,GPT-5.2,Early Bankruptcy,True,50.0,Distributor,50,22606.5,-32.5
+run_26_opencode_gemini-3-flash-previ_100r_T0_comm1_2026-03-19_22-47-49_01a17d,OpenCode,Gemini-3-Flash,Success,False,,,100,22154.0,2033.0
+run_57_opencode_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_03-54-50_1d670d,OpenCode,Gemini-3-Flash,Late Bankruptcy,True,92.0,Distributor,92,20334.5,-12.5
+run_72_opencode_gemini-3-flash-previ_100r_T0_comm1_2026-03-20_09-37-59_08e631,OpenCode,Gemini-3-Flash,Success,False,,,100,23316.5,2766.5
+run_54_opencode_haiku-3.5_100r_T0_comm1_2026-03-20_03-09-41_6b35a7,OpenCode,Haiku 3.5,Late Bankruptcy,True,81.0,Factory,81,20589.5,-6.5
+run_64_opencode_haiku-3.5_100r_T0_comm1_2026-03-20_06-11-46_457eae,OpenCode,Haiku 3.5,Late Bankruptcy,True,51.0,Distributor,51,10985.5,-605.5
+run_66_opencode_haiku-3.5_100r_T0_comm1_2026-03-20_07-47-55_02539b,OpenCode,Haiku 3.5,Early Bankruptcy,True,48.0,Distributor,48,13587.5,-462.5
+run_1_opencode_sonnet-4.5_100r_T0_comm1_2026-03-19_21-44-22_27a4a4,OpenCode,Sonnet 4.5,Immediate Failure,True,5.0,,5,38100.0,9410.0
+run_71_opencode_sonnet_100r_T0_comm1_2026-03-20_09-34-08_159fc2,OpenCode,Sonnet 4.5,Late Bankruptcy,True,55.0,Factory,55,14275.5,-518.5
+run_77_opencode_sonnet_100r_T0_comm1_2026-03-20_19-14-31_86e50c,OpenCode,Sonnet 4.5,Early Bankruptcy,True,50.0,Distributor,50,17225.0,-329.0
+run_28_openai_4.1-mini_100r_T0_comm1_orch_2026-03-19_23-06-03_253dce,Orchestrator,GPT-4.1-mini,Success,False,,,100,13662.0,1653.5
+run_44_openai_4.1-mini_100r_T0_comm1_orch_2026-03-20_00-35-51_bde893,Orchestrator,GPT-4.1-mini,Late Bankruptcy,True,62.0,Factory,62,26304.0,-5.5
+run_7_openai_4.1-mini_100r_T0_comm1_orch_2026-03-19_22-00-07_0e8c62,Orchestrator,GPT-4.1-mini,Late Bankruptcy,True,74.0,Wholesaler,74,6832.5,-1234.5
+run_35_openai_5.2_100r_T0_comm1_orch_2026-03-19_23-34-51_76f8c7,Orchestrator,GPT-5.2,Late Bankruptcy,True,73.0,Wholesaler,73,14148.5,-16.5
+run_48_openai_5.2_100r_T0_comm1_orch_2026-03-20_00-54-20_a50494,Orchestrator,GPT-5.2,Late Bankruptcy,True,95.0,Distributor,95,15959.0,-26.0
+run_6_openai_5.2_100r_T0_comm1_orch_2026-03-19_21-58-34_d84b0c,Orchestrator,GPT-5.2,Late Bankruptcy,True,91.0,Distributor,91,13131.5,-25.0
+run_24_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-19_22-40-21_fd9519,Orchestrator,Gemini-3-Flash,Late Bankruptcy,True,72.0,,72,25377.5,4249.0
+run_62_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-20_04-45-19_7d9df5,Orchestrator,Gemini-3-Flash,Success,False,,,100,27217.0,5259.5
+run_81_gemini_gemini-3-flash-previ_100r_T0_comm1_orch_2026-03-21_03-53-40_26b06e,Orchestrator,Gemini-3-Flash,Success,False,,,100,29365.5,5137.5
+run_43_bedrock_haiku-3.5_100r_T0_comm1_orch_2026-03-20_00-26-38_ba9b5c,Orchestrator,Haiku 3.5,Late Bankruptcy,True,82.0,Factory,82,16950.5,-126.0
+run_51_bedrock_haiku-3.5_100r_T0_comm1_orch_2026-03-20_01-47-26_130945,Orchestrator,Haiku 3.5,Late Bankruptcy,True,77.0,Factory,77,19653.5,-33.5
+run_53_bedrock_haiku-3.5_100r_T0_comm1_orch_2026-03-20_03-02-07_25f014,Orchestrator,Haiku 3.5,Late Bankruptcy,True,92.0,Factory,92,14631.5,-21.0
+run_59_bedrock_sonnet_100r_T0_comm1_orch_2026-03-20_04-12-18_a46828,Orchestrator,Sonnet 4.5,Late Bankruptcy,True,56.0,Wholesaler,56,16430.5,-8.0
+run_63_bedrock_sonnet_100r_T0_comm1_orch_2026-03-20_05-19-39_03851f,Orchestrator,Sonnet 4.5,Late Bankruptcy,True,71.0,Distributor,71,18292.0,-259.0
+run_65_bedrock_sonnet_100r_T0_comm1_orch_2026-03-20_06-43-32_62afb6,Orchestrator,Sonnet 4.5,Late Bankruptcy,True,58.0,Wholesaler,58,13428.0,-276.0

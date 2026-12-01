@@ -1,0 +1,13 @@
+{
+  "model": "gpt-4.1-mini",
+  "provider": null,
+  "ablation": "monitoring",
+  "reps": 3,
+  "smoke": false,
+  "timestamp": "2026-03-26T23:31:05.444988",
+  "total_invocations": 300,
+  "conditions": [
+    "no_monitoring",
+    "monitoring"
+  ]
+}

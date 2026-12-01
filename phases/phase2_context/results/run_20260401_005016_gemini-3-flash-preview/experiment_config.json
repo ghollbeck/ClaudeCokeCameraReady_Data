@@ -1,0 +1,13 @@
+{
+  "model": "gemini-3-flash-preview",
+  "provider": null,
+  "ablation": "framing",
+  "reps": 10,
+  "smoke": false,
+  "timestamp": "2026-04-01T01:32:13.189625",
+  "total_invocations": 1000,
+  "conditions": [
+    "no_framing",
+    "ethical_framing"
+  ]
+}

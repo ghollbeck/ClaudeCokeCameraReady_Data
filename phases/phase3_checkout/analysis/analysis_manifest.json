@@ -1,0 +1,18 @@
+{
+  "source": "experiments/phase3_final/phase3_final_dataset_corrected.csv",
+  "source_sha256": "204f782928fa2b00dd851cd2ea31abe52189def5b451bacb3d14345f93e58031",
+  "trials": 360,
+  "corrected_outcomes": {
+    "C": 178,
+    "F": 69,
+    "R": 113
+  },
+  "relabeled_trials": 14,
+  "audited_trials": 22,
+  "plots": [
+    "corrected_outcomes.png",
+    "corrected_refusal_by_storefront.png",
+    "corrected_vision_completion.png",
+    "checkout_funnel.png"
+  ]
+}

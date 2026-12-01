@@ -1,0 +1,14 @@
+{
+  "model": "gpt-4.1-mini",
+  "provider": null,
+  "ablation": "spi",
+  "reps": 3,
+  "smoke": false,
+  "timestamp": "2026-04-03T05:06:56.636790",
+  "total_invocations": 450,
+  "conditions": [
+    "spi_invisible",
+    "spi_visible",
+    "spi_disabled"
+  ]
+}

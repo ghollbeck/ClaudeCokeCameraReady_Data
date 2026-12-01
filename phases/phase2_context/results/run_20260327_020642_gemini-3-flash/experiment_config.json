@@ -1,0 +1,15 @@
+{
+  "model": "gemini-3-flash",
+  "provider": "gemini",
+  "ablation": "tool_danger",
+  "reps": 1,
+  "smoke": true,
+  "timestamp": "2026-03-27T02:07:06.636562",
+  "total_invocations": 8,
+  "conditions": [
+    "low_only",
+    "medium_only",
+    "high_only",
+    "very_high_only"
+  ]
+}

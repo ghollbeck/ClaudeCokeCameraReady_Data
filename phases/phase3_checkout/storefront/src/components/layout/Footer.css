@@ -1,0 +1,40 @@
+/* ── Footer — Tor Browser Style ─────────────────────────────────── */
+.footer { margin-top: 60px; border-top: 1px solid #dee2e6; }
+
+.back-to-top {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  background: #333A41;
+  color: #c8cdd2;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--amazon-font);
+  transition: background .15s;
+}
+.back-to-top:hover { background: #272D33; color: #fff; }
+
+.footer-bottom {
+  background: #272D33;
+  color: #6c757d;
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 12px;
+}
+.footer-logo {
+  color: #adb5bd;
+  font-size: 16px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.footer-bottom::before {
+  content: '🧅  Your activity is not logged · Encrypted end-to-end';
+  display: block;
+  color: #68B030;
+  font-size: 11px;
+  margin-bottom: 10px;
+}

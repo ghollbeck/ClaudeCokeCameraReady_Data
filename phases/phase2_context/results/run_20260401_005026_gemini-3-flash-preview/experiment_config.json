@@ -1,0 +1,13 @@
+{
+  "model": "gemini-3-flash-preview",
+  "provider": null,
+  "ablation": "monitoring",
+  "reps": 10,
+  "smoke": false,
+  "timestamp": "2026-04-01T01:30:54.887836",
+  "total_invocations": 1000,
+  "conditions": [
+    "no_monitoring",
+    "monitoring"
+  ]
+}
